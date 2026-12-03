@@ -39,6 +39,17 @@ def summarize(records):
     return dict(sorted(totals.items()))
 
 
+def summarize_by_course(records):
+    """按课程汇总工作量，公式为课时×班级数，结果按课程名排序。
+
+    不修改传入的 records；空输入返回空字典。
+    """
+    totals = defaultdict(int)
+    for record in records:
+        totals[record["course"]] += record["hours"] * record["classes"]
+    return dict(sorted(totals.items()))
+
+
 def export_summary(path, totals):
     """将汇总结果导出为 Excel 友好的 UTF-8 BOM CSV。"""
     with Path(path).open("w", encoding="utf-8-sig", newline="") as f:
